@@ -3,7 +3,9 @@
     Apache License Version 2.0
 */
 
+#if WINDOWS
 using Klocman.Extensions;
+#endif
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -12,6 +14,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading;
+#if WINDOWS
 using UninstallTools;
 using UninstallTools.Factory;
 using UninstallTools.Junk;
@@ -19,9 +22,11 @@ using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Lists;
 using UninstallTools.Uninstaller;
+#endif
 
 namespace BCU_console
 {
+#if WINDOWS
     internal static class Program
     {
         private static void ShowHelp()
@@ -361,4 +366,15 @@ Return codes:
             return 87;
         }
     }
+#else
+    internal static class Program
+    {
+        private static int Main()
+        {
+            Console.WriteLine("BCU-console is only supported on Windows because it relies on Windows uninstall APIs.");
+            Console.WriteLine("This macOS build exists for compatibility and returns a non-zero exit code.");
+            return 2;
+        }
+    }
+#endif
 }

@@ -63,6 +63,10 @@ Please check the [contribution](CONTRIBUTING.md) notes!
 Development is done on Visual Studio 2022. The solution should just load and build without doing anything extra, provided necessary VS features are installed.
 The installer is compiled with InnoSetup v6.4. To make a release you have to first run the `publish.bat` script.
 
+### macOS compatibility
+BCUninstaller itself targets Windows APIs and is not functional on macOS.  
+`BCU-console` now multi-targets `net8.0` and can be built on macOS, but the non-Windows binary exits immediately with an explanatory message and code `2`.
+
 ## Screenshots
 ![preview](../gh-pages/assets/1.png)
 ![preview](../gh-pages/assets/4.png)
